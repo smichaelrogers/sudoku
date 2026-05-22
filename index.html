@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimalist Sudoku</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+  <div id="app">
+    <!-- Main Menu -->
+    <section id="main-menu" class="view active">
+      <div class="menu-content">
+        <h1>Sudoku</h1>
+        
+        <div class="menu-group">
+          <label for="difficulty-select">Difficulty</label>
+          <div class="custom-select">
+            <select id="difficulty-select">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="menu-group">
+          <label for="theme-select">Theme</label>
+          <div class="custom-select">
+            <select id="theme-select">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-new-game" class="btn primary-btn">New Game</button>
+      </div>
+    </section>
+
+    <!-- Game View -->
+    <section id="game-view" class="view">
+      <header class="game-header">
+        <button id="btn-back" class="btn icon-btn" title="Return to Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <div class="header-info">
+          <span id="display-difficulty">Medium</span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-reset" class="btn text-btn" title="Reset Board">Reset</button>
+        </div>
+      </header>
+
+      <div class="board-container">
+        <div id="sudoku-board"></div>
+      </div>
+
+      <div class="controls-container">
+        <div class="top-controls">
+          <button id="btn-hint" class="btn secondary-btn">Hint</button>
+          <button id="btn-validate" class="btn secondary-btn">Validate</button>
+          
+          <div class="toggle-container">
+            <span class="toggle-label">Pen</span>
+            <label class="switch">
+              <input type="checkbox" id="input-mode-toggle">
+              <span class="slider round"></span>
+            </label>
+            <span class="toggle-label">Pencil</span>
+          </div>
+        </div>
+
+        <div class="numpad">
+          <button class="num-btn" data-val="1">1</button>
+          <button class="num-btn" data-val="2">2</button>
+          <button class="num-btn" data-val="3">3</button>
+          <button class="num-btn" data-val="4">4</button>
+          <button class="num-btn" data-val="5">5</button>
+          <button class="num-btn" data-val="6">6</button>
+          <button class="num-btn" data-val="7">7</button>
+          <button class="num-btn" data-val="8">8</button>
+          <button class="num-btn" data-val="9">9</button>
+          <button class="num-btn action-btn" data-val="clear" title="Erase">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
